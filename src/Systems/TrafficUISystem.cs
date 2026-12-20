@@ -912,6 +912,9 @@ namespace TrafficSpy.Systems
 
         private void RunAnalysis(Entity selectedSegment)
         {
+            // Also called from UI triggers, outside OnUpdate, where Dependency does not cover the simulation jobs.
+            EntityManager.CompleteAllTrackedJobs();
+
             allAnalysisResults.Clear();
             AnalyzedLanes.Clear(); // Clear lanes
             
