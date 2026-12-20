@@ -139,7 +139,7 @@ namespace TrafficSpy.Systems
             if (newHover == _hoveredEntity) return;
 
             // Remove old hover highlights
-            if (_hoveredEntity != Entity.Null && _toolSystem.selected != _hoveredEntity)
+            if (EntityManager.Exists(_hoveredEntity) && _toolSystem.selected != _hoveredEntity)
             {
                 EntityManager.RemoveComponent<Highlighted>(_hoveredEntity);
                 EntityManager.AddComponent<BatchesUpdated>(_hoveredEntity);
@@ -204,7 +204,7 @@ namespace TrafficSpy.Systems
         {
             base.OnStopRunning();
             // Cleanup highlights
-            if (_hoveredEntity != Entity.Null)
+            if (EntityManager.Exists(_hoveredEntity))
             {
                 EntityManager.RemoveComponent<Highlighted>(_hoveredEntity);
                 EntityManager.AddComponent<BatchesUpdated>(_hoveredEntity);
